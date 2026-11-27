@@ -1,48 +1,95 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Play - Arena de Inglês</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho com placar, vidas e controles -->
+    <header class="cabecalho">
+      <div class="info-grupo">
+        <span class="badge" id="indicador-rodada">Palavra 1 / 18</span>
+        <span class="badge" id="indicador-pontos">Pontos: 0</span>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="info-grupo">
+        <div class="vidas" id="indicador-vidas" aria-label="Chances restantes">
+          ❤️❤️❤️❤️❤️
+        </div>
+        <button type="button" class="btn-icone" id="btn-tema" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <!-- Tela Inicial -->
+    <section class="tela ativa" id="tela-inicio">
+      <div class="emblema-arena">ARENA DE TREINO</div>
+      <h1>Just Play</h1>
+      <p class="descricao">
+        Leia a palavra em inglês no painel central e acerte o alvo com a tradução certa em português.
+      </p>
+      <ul class="regras-rapidas">
+        <li>🎯 Acerte <strong>18 palavras</strong> para vencer.</li>
+        <li>🛡️ Você tem <strong>5 chances</strong> de erro.</li>
+      </ul>
+      <button type="button" class="btn-principal" id="btn-iniciar">
+        Iniciar Treino
+      </button>
+    </section>
+
+    <!-- Tela da Arena (Jogo em andamento) -->
+    <section class="tela" id="tela-jogo">
+      <div class="painel-alvo">
+        <span class="rotulo-painel">TRADUZA A PALAVRA:</span>
+        <h2 class="palavra-ingles" id="palavra-atual">LOADING...</h2>
+        <span class="nivel-tag" id="nivel-dificuldade">Nível 1: Básico</span>
+      </div>
+
+      <!-- Grade onde os alvos aparecem -->
+      <div class="grade-alvos" id="grade-alvos" role="group" aria-label="Alvos de tradução">
+        <!-- Os botões dos alvos serão criados pelo game.js -->
+      </div>
+
+      <!-- Mensagem de resposta rápida após clicar -->
+      <div class="caixa-feedback" id="caixa-feedback" aria-live="polite">
+        <p id="texto-feedback"></p>
+        <button type="button" class="btn-secundario oculto" id="btn-proxima">
+          Próxima Palavra ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- Tela Final (Vitória ou Fim de Chances) -->
+    <section class="tela" id="tela-fim">
+      <div class="emblema-arena" id="badge-resultado">TREINO CONCLUÍDO</div>
+      <h2 id="titulo-fim">Parabéns!</h2>
+      <p class="descricao" id="mensagem-fim">Você completou a arena!</p>
+
+      <div class="resumo-final">
+        <div class="stat">
+          <span>Acertos</span>
+          <strong id="final-acertos">0 / 18</strong>
+        </div>
+        <div class="stat">
+          <span>Chances sobrando</span>
+          <strong id="final-vidas">5</strong>
+        </div>
+        <div class="stat">
+          <span>Tempo</span>
+          <strong id="final-tempo">0s</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-principal" id="btn-reiniciar">
+        Jogar Novamente
+      </button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
